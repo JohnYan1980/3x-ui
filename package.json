@@ -1,0 +1,30 @@
+{
+  "name": "3x-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3x-ui panel with the Prisma Composer deploy setup.",
+  "scripts": {
+    "postinstall": "npm ci --prefix frontend --no-audit --no-fund",
+    "build": "node scripts/compute-build.mjs",
+    "start": "node dist/server.mjs",
+    "typecheck": "npm run typecheck --prefix frontend",
+    "test": "cd frontend && npx vitest run --project unit --project components"
+  },
+  "dependencies": {
+    "@prisma/composer": "0.40.0",
+    "@prisma/composer-prisma-cloud": "0.40.0",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "prisma": "8.0.0-rc.35"
+  },
+  "overrides": {
+    "effect": "4.1.4",
+    "@effect/platform-bun": "4.1.4",
+    "@effect/platform-node": "4.1.4",
+    "@effect/platform-node-shared": "4.1.4"
+  }
+}
